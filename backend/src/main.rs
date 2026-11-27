@@ -40,9 +40,15 @@ async fn main() {
     let state = AppState::new(net);
     scanner::start(state.clone()).await;
 
-    let dist = std::env::var("NETVIEWER_STATIC")
-        .map(PathBuf::from)
-        .unwrap_or_else(|_| PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../frontend/dist")));
+    // NETVIEWER_STATIC, else a `dist` folder beside the binary (release downloads),
+    // else the frontend build in the source tree.
+    let dist = std::env::var("NETVIEWER_STATIC").map(PathBuf::from).unwrap_or_else(|_| {
+        std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|dir| dir.join("dist")))
+            .filter(|dir| dir.join("index.html").is_file())
+            .unwrap_or_else(|| PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../frontend/dist")))
+    });
     let static_files = ServeDir::new(&dist).fallback(ServeFile::new(dist.join("index.html")));
 
     let app = Router::new()

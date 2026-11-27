@@ -8,6 +8,12 @@ A live map of your local network: which devices are online and what services the
 - **frontend/** — React + Vite + Cytoscape.js. Graph view (router at the center), sortable/filterable
   table, and a details panel per device.
 
+## Download
+
+The [latest release](../../releases/latest) has a build for Apple Silicon Macs. Unpack it and
+run `./netviewer` from the folder, then open http://127.0.0.1:8787. The binary isn't notarised:
+run `xattr -d com.apple.quarantine netviewer` first if macOS blocks it.
+
 ## Run
 
 ```sh

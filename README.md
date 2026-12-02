@@ -43,3 +43,9 @@ Settings (environment variables): `NETVIEWER_ADDR` (default `127.0.0.1:8787`), `
   Everything else works normally.
 - On first run, macOS may ask to allow local network access. Allow it, or discovery will find little.
 - The server listens on localhost only. Only scan networks you own or are allowed to scan.
+
+## License
+
+Copyright © 2026 Daniel Grayling. All rights reserved. This is proprietary software: see [LICENSE](LICENSE). It is provided as is, without warranty, and the author accepts no liability for its use.
+
+Only scan networks you own or are authorised to scan.
